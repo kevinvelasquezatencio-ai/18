@@ -502,7 +502,7 @@ function sync() {
 
   if (periods) {
     state.water = clamp(
-      state.water - 15 * periods
+      state.water - 10 * periods
     );
 
     state.last += periods * MS_DAY;
@@ -606,11 +606,11 @@ function render() {
     `${Math.ceil(left/MS_DAY)} días`;
 
   el("watering").disabled =
-    state.uses >= 3;
+    state.uses >= 4;
 
   el("foot").textContent =
-    state.uses >= 3
-    ? "Ya utilizaste las 3 gotitas de hoy."
+    state.uses >= 4
+    ? "Ya utilizaste las 4 gotitas de hoy."
     : "Toca la regadera dorada · " +
       (3-state.uses) +
       " gotitas disponibles (+5% cada una)";
